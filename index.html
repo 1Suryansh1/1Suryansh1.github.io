@@ -3,203 +3,449 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Suryansh Verma</title>
-<meta name="description" content="Suryansh Verma works on agents that learn world models and plan with less experience, and on benchmarks that measure progress honestly." />
+<title>Suryansh Verma | RL, World Models &amp; Robotics</title>
+<meta name="description" content="Suryansh Verma, CS undergraduate at DTU working on reinforcement learning, world models, robotics, self-supervised learning and agentic systems." />
 <meta property="og:title" content="Suryansh Verma" />
 <meta property="og:description" content="RL and world models, robotics, self-supervised learning, graph RAG, agentic systems." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23fffffc'/><text x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23111'>S</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314161a'/><text x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23ffffff'>S</text></svg>" />
 <style>
   @font-face{font-family:"Latin Modern";font-style:normal;font-weight:400;font-display:swap;
     src:url(https://cdn.jsdelivr.net/npm/latex.css@1.12.0/fonts/LM-regular.woff2) format("woff2")}
   @font-face{font-family:"Latin Modern";font-style:italic;font-weight:400;font-display:swap;
     src:url(https://cdn.jsdelivr.net/npm/latex.css@1.12.0/fonts/LM-italic.woff2) format("woff2")}
-  @font-face{font-family:"Latin Modern";font-style:normal;font-weight:700;font-display:swap;
-    src:url(https://cdn.jsdelivr.net/npm/latex.css@1.12.0/fonts/LM-bold.woff2) format("woff2")}
-  @font-face{font-family:"Latin Modern";font-style:italic;font-weight:700;font-display:swap;
-    src:url(https://cdn.jsdelivr.net/npm/latex.css@1.12.0/fonts/LM-bold-italic.woff2) format("woff2")}
 
   :root{
-    --paper:#fffffc; --ink:#111111; --ink-2:#444444; --ink-3:#777777; --hair:#d9d9d4;
-    --link:#1d3b78;
-    --serif:"Latin Modern","Computer Modern Serif","CMU Serif",Georgia,"Times New Roman",serif;
+    --bg:#fafaf8; --bg-2:#f1f1ee; --ink:#14161a; --ink-2:#4a4f57; --ink-3:#8a8f98;
+    --line:#e4e4df; --accent:#1d3b78; --accent-soft:#1d3b780f; --card:#ffffff;
+    --serif:"Latin Modern","Computer Modern Serif",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f1114; --bg-2:#171a1f; --ink:#e9ebee; --ink-2:#a9aeb6; --ink-3:#717680;
+      --line:#262a31; --accent:#9db7ec; --accent-soft:#9db7ec14; --card:#14171b;
+    }
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.58 var(--serif);
-       counter-reset:sec;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal}
-  main{max-width:43rem;margin:0 auto;padding:5rem 1.6rem 3rem}
-  p{margin:0 0 1em;text-wrap:pretty}
-  a{color:var(--link);text-decoration:none}
-  a:hover{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
-  ::selection{background:#1d3b7822}
-  .sc{font-variant:small-caps;letter-spacing:.03em}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);
+       -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:var(--bg)}
 
-  /* title */
-  .title{text-align:center;margin-bottom:2.6rem}
-  .title h1{font-weight:400;font-size:2.4rem;line-height:1.15;margin:0 0 .6rem;letter-spacing:.005em}
-  .title .affil{margin:0;font-size:1.02rem;text-align:center}
-  .title .affil i{color:var(--ink-2)}
-  .title .contact{margin-top:.9rem;font-size:.97rem;text-align:center}
-  .title .contact a + a::before{content:"\00B7";color:var(--ink-3);margin:0 .6em;display:inline-block}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+      background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.scrolled{border-bottom-color:var(--line)}
+  .nav-in{max-width:1040px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .mark{font:400 22px/1 var(--serif)}
+  .nav-links{display:flex;gap:26px;font-size:13.5px;color:var(--ink-2)}
+  .nav-links a{position:relative;padding:4px 0;transition:color .2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--ink)}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--accent)}
 
-  /* opening */
-  .opening{font-size:1.04rem}
-  .opening::first-line{font-variant:small-caps;letter-spacing:.02em}
-  .roles{color:var(--ink-2)}
-  .keywords{font-size:.93rem;color:var(--ink-2)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  /* hero */
+  header.hero{padding:104px 0 84px;border-bottom:1px solid var(--line)}
+  .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+  h1{font:400 clamp(54px,8.5vw,100px)/1 var(--serif);letter-spacing:-.01em;margin:24px 0 26px}
+  h1 em{font-style:italic;color:var(--ink-2)}
+  .lede{font:400 clamp(20px,2.2vw,24px)/1.5 var(--serif);color:var(--ink);max-width:720px;margin:0}
+  .roles{margin:18px 0 0;font-size:15px;color:var(--ink-2);max-width:720px}
+  .roles b{color:var(--ink);font-weight:500}
+  .roles a{color:var(--accent)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border:1px solid var(--line);border-radius:999px;
+       font-size:14px;font-weight:500;transition:all .2s;background:var(--card)}
+  .btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+  .btn svg{width:15px;height:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+  .tag{font:400 12.5px/1 var(--mono);color:var(--ink-2);padding:8px 11px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .stat{padding:32px 22px 32px 0}
+  .stat + .stat{padding-left:22px;border-left:1px solid var(--line)}
+  .stat b{display:block;font:400 40px/1 var(--serif);color:var(--ink)}
+  .stat span{display:block;margin-top:10px;font-size:13.5px;color:var(--ink-3);line-height:1.45}
 
   /* sections */
-  h2{counter-increment:sec;counter-reset:sub;font-size:1.3rem;font-weight:700;margin:2.8rem 0 1rem;line-height:1.3}
-  h2::before{content:counter(sec);display:inline-block;min-width:1.8em}
-  h3{counter-increment:sub;font-size:1.06rem;font-weight:700;margin:1.7rem 0 .35rem;line-height:1.4;
-     padding-left:2.6em;text-indent:-2.6em}
-  h3::before{content:counter(sec) "." counter(sub);display:inline-block;min-width:2.6em;text-indent:0}
-  h3 .meta{font-weight:400;font-style:italic;color:var(--ink-2)}
-  h3 .ref{font-weight:400;white-space:nowrap}
-  .note{font-style:italic;margin:.1rem 0 .3rem 2.6em}
+  section{padding:88px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:40px;align-items:baseline}
+  .sec-num{font:500 12px/1 var(--mono);color:var(--ink-3);letter-spacing:.1em}
+  h2{font:400 clamp(36px,4.6vw,50px)/1.05 var(--serif);margin:0}
+  h2 em{font-style:italic;color:var(--ink-2)}
+  .body{margin-left:240px}
 
-  ul{margin:.35rem 0 .6rem;padding-left:4.1em}
-  li{margin:.3rem 0;text-wrap:pretty}
-  li::marker{color:var(--ink)}
+  /* publication */
+  .pub{position:relative;padding:30px 34px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .pub::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+  .venue{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font:500 12px/1 var(--mono);color:var(--ink-2);letter-spacing:.05em;text-transform:uppercase}
+  .badge{font:500 11px/1 var(--mono);padding:5px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent);letter-spacing:.04em}
+  .pub h3{font:400 26px/1.25 var(--serif);margin:16px 0 10px}
+  .pub .authors{color:var(--ink-2);font-size:15px;margin:0 0 16px}
+  .pub .authors b{color:var(--ink);font-weight:600}
 
-  /* bibliography */
-  .bib{display:grid;grid-template-columns:2.2em 1fr;gap:.2rem .4rem;font-size:.97rem}
-  .bib p{margin:0}
+  /* timeline */
+  .role{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:32px 0;border-top:1px solid var(--line)}
+  .role:first-child{border-top:0;padding-top:0}
+  .when{font:400 13px/1.6 var(--mono);color:var(--ink-3)}
+  .when .live{display:inline-flex;align-items:center;gap:6px;color:var(--accent);margin-top:6px}
+  .when .live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .role h3{font:600 18.5px/1.35 var(--sans);margin:0}
+  .role .org{color:var(--ink-2);margin:4px 0 12px;font-size:15px}
+  .role .org a{color:var(--accent)}
+  .role .org a:hover{text-decoration:underline}
+  .role .note{font:italic 400 18px/1.4 var(--serif);color:var(--ink-2);margin:0 0 10px}
+  ul.pts{margin:0;padding:0;list-style:none}
+  ul.pts li{position:relative;padding-left:20px;margin:8px 0;color:var(--ink-2);font-size:15.5px}
+  ul.pts li::before{content:"";position:absolute;left:3px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--ink-3)}
 
-  dl.skills{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.2rem;margin:.4rem 0 0}
-  dl.skills dt{font-weight:700}
-  dl.skills dd{margin:0}
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .proj{display:flex;flex-direction:column;padding:28px 28px 24px;background:var(--card);border:1px solid var(--line);
+        border-radius:12px;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .proj:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));
+              box-shadow:0 18px 40px -26px color-mix(in srgb,var(--ink) 45%,transparent)}
+  .proj.wide{grid-column:1/-1}
+  .proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .proj .kind{font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+  .proj .status{font:500 11px/1 var(--mono);color:var(--accent);white-space:nowrap}
+  .proj h3{font:400 28px/1.15 var(--serif);margin:14px 0 4px}
+  .proj .sub{color:var(--ink-2);font-size:15px;margin:0 0 14px}
+  .proj ul.pts li{font-size:14.5px}
+  .proj .foot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .stack{display:flex;flex-wrap:wrap;gap:6px}
+  .stack span{font:400 11.5px/1 var(--mono);padding:6px 8px;border-radius:5px;background:var(--bg-2);color:var(--ink-2)}
+  .go{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;color:var(--accent);white-space:nowrap;
+      padding-bottom:2px;border-bottom:1px solid transparent;transition:border-color .2s}
+  .go:hover{border-color:var(--accent)}
+  .go svg{width:12px;height:12px;transition:transform .2s}
+  .go:hover svg{transform:translate(2px,-2px)}
 
-  footer{margin-top:3.4rem;padding-top:.7rem;border-top:.6px solid var(--hair);font-size:.85rem;color:var(--ink-3);
-         display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  /* about */
+  .edu{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
+  .edu h3{margin:0;font:600 18px/1.35 var(--sans)}
+  .edu p{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+  .edu .score{font:400 34px/1 var(--serif);text-align:right}
+  .edu .score small{display:block;font:400 12px/1.8 var(--mono);color:var(--ink-3)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+  .ach{padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  .ach b{display:block;font:400 36px/1 var(--serif);margin-bottom:12px}
+  .ach p{margin:0;color:var(--ink-2);font-size:15px}
+  .skills{display:grid;grid-template-columns:150px 1fr;row-gap:20px;column-gap:30px;margin:52px 0 0}
+  .skills dt{font:500 12px/2.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+  .skills dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);background:var(--card)}
+  a.chip{color:var(--accent);transition:border-color .2s}
+  a.chip:hover{border-color:var(--accent)}
 
-  @media (max-width:640px){
-    body{font-size:17px}
-    main{padding:3rem 1.15rem 2.4rem}
-    .title h1{font-size:2rem}
-    h3{padding-left:0;text-indent:0}
-    h3::before{min-width:2.3em}
-    .note{margin-left:0}
-    ul{padding-left:1.4em}
-    dl.skills{grid-template-columns:1fr;gap:.05rem}
-    dl.skills dd{margin-bottom:.6rem}
+  /* contact */
+  .contact{padding:110px 0 64px;text-align:center}
+  .contact h2{font-size:clamp(44px,7vw,84px)}
+  .contact p{color:var(--ink-2);max-width:520px;margin:20px auto 30px;font-size:17px}
+  .contact .hero-meta{justify-content:center;margin-top:0}
+  .mail{font:400 clamp(22px,3vw,28px)/1 var(--serif);color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .2s}
+  .mail:hover{border-color:var(--accent)}
+  footer{padding:28px 0 40px;font:400 12.5px/1.6 var(--mono);color:var(--ink-3);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line)}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .sec-head,.role{grid-template-columns:1fr;gap:10px}
+    .body{margin-left:0}
+    .grid,.two{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){padding-left:0;border-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .skills{grid-template-columns:1fr;row-gap:8px}
+    .skills dd{margin-bottom:14px}
+    header.hero{padding:64px 0 56px}
+    section{padding:64px 0}
+    .pub{padding:24px 22px}
   }
-  @media print{body{font-size:11pt} main{padding:0;max-width:none} a{color:var(--ink)}}
 </style>
 </head>
 <body>
-<main>
 
-  <header class="title">
-    <h1>Suryansh Verma</h1>
-    <p class="affil">B.Tech, Computer Science &amp; Engineering, 2025&ndash;2029<br><i>Delhi Technological University, New Delhi</i><br>CGPA 9.5/10 (first year)</p>
-    <div class="contact">
-      <a href="mailto:saiyamsuryansh@gmail.com">saiyamsuryansh@gmail.com</a><a href="https://github.com/1Suryansh1/" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/suryansh-verma-904335377/" target="_blank" rel="noopener">LinkedIn</a>
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#top" class="mark">Suryansh Verma</a>
+    <div class="nav-links">
+      <a href="#publication">Publication</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#engineering">Engineering</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div class="eyebrow rv">Computer Science &amp; Engineering · Delhi Technological University</div>
+    <h1 class="rv">Suryansh <em>Verma</em></h1>
+    <p class="lede rv">Experience is expensive for a robot, so I build agents that need less of it. They learn a model of the world
+      and plan inside it before they act. And since progress is only as real as the way we measure it, I also audit the
+      benchmarks we rely on.</p>
+    <p class="roles rv">Research intern at <b>CMU Xu Lab</b> · Undergraduate researcher at <b>DTU AIMS Lab</b> ·
+      Founder's Associate (Tech) at <a href="https://apex-signal.tech/" target="_blank" rel="noopener">ApexSignal</a></p>
+    <div class="hero-meta rv">
+      <a class="btn primary" href="mailto:saiyamsuryansh@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+      <a class="btn" href="https://github.com/1Suryansh1/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.030 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.770 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/suryansh-verma-904335377/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+      <a class="btn" href="https://openreview.net/forum?id=qoKnwOBRAp&amp;noteId=qoKnwOBRAp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>WACV '27 paper</a>
+    </div>
+    <div class="tags rv">
+      <span class="tag">RL and world models</span><span class="tag">robotics</span><span class="tag">self-supervised learning</span>
+      <span class="tag">graph RAG</span><span class="tag">agentic systems</span><span class="tag">remote-sensing</span><span class="tag">foundation models</span>
     </div>
   </header>
 
-  <p class="opening">Experience is expensive for a robot, so I build agents that need less of it. They learn a model of
-    the world and plan inside it before they act. And since progress is only as real as the way we measure it, I also
-    audit the benchmarks we rely on.</p>
-  <p class="roles">Research intern at the Xu Lab, Carnegie Mellon University · Undergraduate researcher at the AIMS Lab, DTU ·
-    Founder's Associate (Tech) at <a href="https://apex-signal.tech/" target="_blank" rel="noopener">ApexSignal</a></p>
-  <p class="keywords"><b><i>Interests:</i></b> RL and world models, robotics, self-supervised learning, graph RAG, agentic
-    systems, remote-sensing, foundation models.</p>
-
-  <h2>Publications</h2>
-  <div class="bib">
-    <span>[1]</span>
-    <p><b>S. Verma</b>, M. Kumar, S. Ali, D. K. Vishwakarma.
-      <a href="https://openreview.net/forum?id=qoKnwOBRAp&amp;noteId=qoKnwOBRAp" target="_blank" rel="noopener"><i>Same Tile, Same Day: Protocol Drift and a Pixel-Free Shortcut in BEN-14K Sensor-Agnostic Retrieval.</i></a>
-      IEEE/CVF WACV 2027 Workshops (CV4EO), full paper. <b>Accepted</b> (to appear in IEEE Xplore).</p>
+  <div class="stats">
+    <div class="stat rv"><b>WACV '27</b><span>First-author workshop paper, accepted (CV4EO)</span></div>
+    <div class="stat rv"><b>~1.5 h</b><span>Full Atari run on one RTX 6000 Pro</span></div>
+    <div class="stat rv"><b>61.9%</b><span>Hit@5 on STaRK-MAG, no generative LLM in the loop</span></div>
+    <div class="stat rv"><b>9.5</b><span>CGPA at DTU (first year)</span></div>
   </div>
 
-  <h2>Research</h2>
+  <section id="publication">
+    <div class="sec-head rv"><span class="sec-num">01 / PUBLICATION</span><h2>Publication</h2></div>
+    <div class="body">
+      <article class="pub rv">
+        <div class="venue">IEEE/CVF WACV 2027 Workshops (CV4EO) · Full paper <span class="badge">ACCEPTED</span></div>
+        <h3>Same Tile, Same Day: Protocol Drift and a Pixel-Free Shortcut in BEN-14K Sensor-Agnostic Retrieval</h3>
+        <p class="authors"><b>S. Verma</b>, M. Kumar, S. Ali, D. K. Vishwakarma · To appear in IEEE Xplore</p>
+        <a class="go" href="https://openreview.net/forum?id=qoKnwOBRAp&amp;noteId=qoKnwOBRAp" target="_blank" rel="noopener">OpenReview
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+      </article>
+    </div>
+  </section>
 
-  <h3>JEPA-Zero: sample-efficient planning agents for robotics and Atari <span class="meta">(ongoing)</span> <span class="ref">[<a href="https://www.kaggle.com/datasets/apnatimeayega12/iclrfinal123" target="_blank" rel="noopener">link</a>]</span></h3>
-  <ul>
-    <li>Reproduced EfficientZero-V2 (MuZero family: learns a world model and plans with search) from scratch in JAX, with the whole training loop compiled on the GPU; matches the official code (exact value targets, 0.999 search agreement).</li>
-    <li>Moved Atari (C++ custom call into XLA) and MuJoCo MJX robotics onto the GPU: a full Atari run takes ~1.5 h on one RTX 6000 Pro, so ablations take hours, not days.</li>
-    <li>Replaced SimSiam with a JEPA next-latent loss + SIGReg: prevents representation collapse (effective rank 23 vs 10) and raises return 8&ndash;15%.</li>
-  </ul>
+  <section id="research">
+    <div class="sec-head rv"><span class="sec-num">02 / RESEARCH</span><h2>Research <em>projects</em></h2></div>
+    <div class="grid">
+      <article class="proj wide rv">
+        <div class="top"><span class="kind">RL · World models · Robotics</span><span class="status">Ongoing</span></div>
+        <h3>JEPA-Zero</h3>
+        <p class="sub">Sample-efficient planning agents for robotics and Atari</p>
+        <ul class="pts">
+          <li>Reproduced EfficientZero-V2 (MuZero family: learns a world model and plans with search) from scratch in JAX, with the whole training loop compiled on the GPU; matches the official code (exact value targets, 0.999 search agreement).</li>
+          <li>Moved Atari (C++ custom call into XLA) and MuJoCo MJX robotics onto the GPU: a full Atari run takes ~1.5 h on one RTX 6000 Pro, so ablations take hours, not days.</li>
+          <li>Replaced SimSiam with a JEPA next-latent loss + SIGReg: prevents representation collapse (effective rank 23 vs 10) and raises return 8&ndash;15%.</li>
+        </ul>
+        <div class="foot">
+          <div class="stack"><span>JAX</span><span>XLA</span><span>MuJoCo MJX</span><span>MCTS</span><span>JEPA/SIGReg</span></div>
+          <a class="go" href="https://www.kaggle.com/datasets/apnatimeayega12/iclrfinal123" target="_blank" rel="noopener">Link
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        </div>
+      </article>
+      <article class="proj rv">
+        <div class="top"><span class="kind">Remote sensing · Evaluation</span><span class="status">WACV '27 · First author</span></div>
+        <h3>Same Tile, Same Day</h3>
+        <p class="sub">Auditing radar&ndash;optical satellite retrieval</p>
+        <ul class="pts">
+          <li>Audited published BEN-14K results: evaluation choices alone move the same model by up to 9.2 F1.</li>
+          <li>Found a pixel-free location shortcut; proposed a training-free strict score and holdout split; released code and checklist.</li>
+          <li>Probe models: LoRA on a frozen Copernicus-FM with S1/S2 pairing beats the best comparable result; JEPA adds little.</li>
+        </ul>
+        <div class="foot">
+          <div class="stack"><span>Copernicus-FM</span><span>LoRA</span><span>S1/S2</span></div>
+          <a class="go" href="https://openreview.net/forum?id=qoKnwOBRAp&amp;noteId=qoKnwOBRAp" target="_blank" rel="noopener">Paper
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        </div>
+      </article>
+      <article class="proj rv">
+        <div class="top"><span class="kind">Knowledge graphs · Retrieval</span><span class="status">In revision</span></div>
+        <h3>TARM-MCTS</h3>
+        <p class="sub">Multi-hop question answering over knowledge graphs without an LLM</p>
+        <ul class="pts">
+          <li>Paired a trajectory-aware cross-encoder with Monte Carlo Tree Search to retrieve multi-hop answers in a million-node graph, with no generative LLM in the reasoning loop.</li>
+          <li>Scaled a GSoC proposal (53.57% Hit@5, 10.2 s/query on an Intel iGPU) to 61.9% Hit@5 on STaRK-MAG; 160+ experiments and 5 staged ablations; 56% lower latency than GPT-4 rerankers.</li>
+        </ul>
+        <div class="foot">
+          <div class="stack"><span>MCTS</span><span>Cross-encoder</span><span>GraphRAG</span></div>
+          <a class="go" href="https://github.com/1Suryansh1/graphRAG" target="_blank" rel="noopener">Code
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
 
-  <h3>Same Tile, Same Day: auditing radar&ndash;optical satellite retrieval <span class="meta">(WACV 2027 Workshop, first author)</span> <span class="ref">[<a href="https://openreview.net/forum?id=qoKnwOBRAp&amp;noteId=qoKnwOBRAp" target="_blank" rel="noopener">link</a>]</span></h3>
-  <ul>
-    <li>Audited published BEN-14K results: evaluation choices alone move the same model by up to 9.2 F1.</li>
-    <li>Found a pixel-free location shortcut; proposed a training-free strict score and holdout split; released code and checklist.</li>
-    <li>Probe models: LoRA on a frozen Copernicus-FM with S1/S2 pairing beats the best comparable result; JEPA adds little.</li>
-  </ul>
+  <section id="experience">
+    <div class="sec-head rv"><span class="sec-num">03 / EXPERIENCE</span><h2>Experience</h2></div>
+    <div class="body">
+      <div class="role rv">
+        <div class="when">Oct 2026 &ndash; present<br><span class="live">Current</span></div>
+        <div>
+          <h3>Research Intern</h3>
+          <p class="org">Xu Lab, Carnegie Mellon University</p>
+          <ul class="pts">
+            <li>Built a pipeline for semi-supervised cardiac MRI segmentation, with 60+ runs across GPU clusters and Kaggle, and reproduced the CVPR'25 SOTA to within 0.12 Dice.</li>
+            <li>Found that the choice of labelled patients swings results by 20 Dice, and traced it to self-training erasing anatomy.</li>
+            <li>Reversed the collapse (+10&ndash;12 Dice) and exposed a benchmark flaw that hides failures.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role rv">
+        <div class="when">Sept 2026 &ndash; present<br><span class="live">Current</span></div>
+        <div>
+          <h3>Founder's Associate (Tech)</h3>
+          <p class="org"><a href="https://apex-signal.tech/" target="_blank" rel="noopener">ApexSignal</a>: decision-intelligence platform for geopolitical risk</p>
+          <p class="note">Live pilot with a multi-billion-euro global agri-food company.</p>
+          <ul class="pts">
+            <li>Built a decision-intelligence engine that turns world news into forecasts and cost impacts for corporate purchasing decisions.</li>
+            <li>Designed a knowledge-graph ontology that decides relevance by entity relations, not keywords.</li>
+            <li>Built an LLM pipeline that reads multilingual news into structured events; code verifies each extracted fact against its source.</li>
+            <li>Built a probabilistic forecasting layer (Bayesian updates, model ensembles, Monte Carlo scenarios) with explainable attribution.</li>
+            <li>Deployed to production on GCP with Docker, CI/CD, monitoring and instant rollback; cut page load times by more than 90%.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role rv">
+        <div class="when">Ongoing</div>
+        <div>
+          <h3>Undergraduate Researcher</h3>
+          <p class="org">AIMS Lab, DTU · Advisor: Prof. Dinesh Kumar Vishwakarma (HoD, IT)</p>
+          <ul class="pts">
+            <li>Self-supervised representation learning and sample-efficient RL (JEPA-Zero); paper targeting ICML.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h3>TARM-MCTS: multi-hop question answering over knowledge graphs without an LLM <span class="meta">(manuscript in revision)</span> <span class="ref">[<a href="https://github.com/1Suryansh1/graphRAG" target="_blank" rel="noopener">link</a>]</span></h3>
-  <ul>
-    <li>Paired a trajectory-aware cross-encoder with Monte Carlo Tree Search to retrieve multi-hop answers in a million-node graph, with no generative LLM in the reasoning loop.</li>
-    <li>Scaled a GSoC proposal (53.57% Hit@5, 10.2 s/query on an Intel iGPU) to 61.9% Hit@5 on STaRK-MAG; 160+ experiments and 5 staged ablations; 56% lower latency than GPT-4 rerankers.</li>
-  </ul>
+  <section id="engineering">
+    <div class="sec-head rv"><span class="sec-num">04 / ENGINEERING</span><h2>Engineering <em>projects</em></h2></div>
+    <div class="grid">
+      <article class="proj rv">
+        <div class="top"><span class="kind">Agents · Geospatial</span></div>
+        <h3>ASHES</h3>
+        <p class="sub">Live wildfire copilot (US)</p>
+        <ul class="pts">
+          <li>Fuses NWS, FIRMS, WFIGS, HRRR and Mireye feeds with the industry-standard ELMFIRE fire model into a cited action card per facility, with arrival time and 24/48/72-hour burn probability.</li>
+          <li>An LLM agent drafts the playbook, but a rule-based policy table (distance, weather, hotspots, arrival time, access, containment) makes every decision.</li>
+        </ul>
+        <div class="foot">
+          <div class="stack"><span>ELMFIRE</span><span>LLM agents</span></div>
+          <a class="go" href="https://github.com/1Suryansh1/ASHES" target="_blank" rel="noopener">Code
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        </div>
+      </article>
+      <article class="proj rv">
+        <div class="top"><span class="kind">Robotics · Multi-agent</span></div>
+        <h3>Warehouse AMR fleet</h3>
+        <p class="sub">Peer-to-peer coordination for warehouse robots</p>
+        <ul class="pts">
+          <li>Robots share pose and intent, reserve a one-lane corridor before entering and reroute around blocked aisles; closed loop in Gazebo with ROS&nbsp;2.</li>
+          <li>Zero collisions and ~26% faster than stop-and-wait, on Raspberry Pi-class compute.</li>
+        </ul>
+        <div class="foot">
+          <div class="stack"><span>ROS 2</span><span>Gazebo</span></div>
+          <a class="go" href="https://drive.google.com/file/d/1m5z64-W5ARgaJKgFwex8MEC2aoPBjpsY/view?usp=sharing" target="_blank" rel="noopener">Demo
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        </div>
+      </article>
+      <article class="proj rv">
+        <div class="top"><span class="kind">Transformers · Edge</span></div>
+        <h3>Multimodal NanoTransformer</h3>
+        <p class="sub">Offline gesture, PC and drone control</p>
+        <ul class="pts">
+          <li>Transformer trained from scratch (no pretrained backbone); learns a new gesture from 3&ndash;4 clips by one-shot embedding matching.</li>
+          <li>98.63% accuracy fully offline under 700 MB RAM; chains 60+ commands across 5 categories through 6+ FastAPI agents.</li>
+        </ul>
+        <div class="foot">
+          <div class="stack"><span>One-shot</span><span>FastAPI</span></div>
+          <a class="go" href="https://docs.google.com/document/d/1cbUgOXithAnrejn-Oc_ML5EmRxkcBAWlHmFKxEaNGGw/edit?tab=t.0" target="_blank" rel="noopener">Link
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        </div>
+      </article>
+      <article class="proj rv">
+        <div class="top"><span class="kind">Systems · Algorithms</span></div>
+        <h3>DTU Campus Navigator</h3>
+        <p class="sub">Campus routing engine</p>
+        <ul class="pts">
+          <li>C++ shortest-path engine on a persistent server answers multi-stop routes in under 2 ms; a REST API feeds a LeafletJS map that animates Dijkstra, BFS and DFS.</li>
+        </ul>
+        <div class="foot">
+          <div class="stack"><span>C++</span><span>LeafletJS</span></div>
+          <a class="go" href="https://github.com/1Suryansh1/DTU-Campus-Navigator" target="_blank" rel="noopener">Code
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
 
-  <h2>Experience</h2>
+  <section id="about">
+    <div class="sec-head rv"><span class="sec-num">05 / ABOUT</span><h2>Education &amp; <em>skills</em></h2></div>
+    <div class="body">
+      <div class="edu rv">
+        <div><h3>Delhi Technological University, New Delhi</h3><p>B.Tech, Computer Science &amp; Engineering · 2025&ndash;2029</p></div>
+        <div class="score">9.5<small>CGPA (first year)</small></div>
+      </div>
 
-  <h3>Research Intern, Xu Lab, Carnegie Mellon University <span class="meta">(Oct 2026 &ndash; present)</span></h3>
-  <ul>
-    <li>Built a pipeline for semi-supervised cardiac MRI segmentation, with 60+ runs across GPU clusters and Kaggle, and reproduced the CVPR'25 SOTA to within 0.12 Dice.</li>
-    <li>Found that the choice of labelled patients swings results by 20 Dice, and traced it to self-training erasing anatomy.</li>
-    <li>Reversed the collapse (+10&ndash;12 Dice) and exposed a benchmark flaw that hides failures.</li>
-  </ul>
+      <div class="two">
+        <div class="ach rv"><b>AIR 3156</b><p>JEE Main 2025: All-India Rank 3156 of 1.5 million candidates (top 0.2%). Top 10 of 160+ teams in a 36-hour AI hackathon.</p></div>
+        <div class="ach rv"><b>YC</b><p>Y Combinator Startup School selection (~8% acceptance; $20K cloud compute + $5K AI tools).</p></div>
+      </div>
 
-  <h3>Founder's Associate (Tech), <a href="https://apex-signal.tech/" target="_blank" rel="noopener">ApexSignal</a>: decision-intelligence platform for geopolitical risk <span class="meta">(Sept 2026 &ndash; present)</span></h3>
-  <p class="note">Live pilot with a multi-billion-euro global agri-food company.</p>
-  <ul>
-    <li>Built a decision-intelligence engine that turns world news into forecasts and cost impacts for corporate purchasing decisions.</li>
-    <li>Designed a knowledge-graph ontology that decides relevance by entity relations, not keywords.</li>
-    <li>Built an LLM pipeline that reads multilingual news into structured events; code verifies each extracted fact against its source.</li>
-    <li>Built a probabilistic forecasting layer (Bayesian updates, model ensembles, Monte Carlo scenarios) with explainable attribution.</li>
-    <li>Deployed to production on GCP with Docker, CI/CD, monitoring and instant rollback; cut page load times by more than 90%.</li>
-  </ul>
+      <dl class="skills rv">
+        <dt>Languages</dt>
+        <dd><span class="chip">Python</span><span class="chip">C++</span><span class="chip">JavaScript</span><span class="chip">HTML/CSS</span></dd>
+        <dt>ML</dt>
+        <dd><span class="chip">RL (MuZero/EfficientZero, MCTS)</span><span class="chip">World models</span><span class="chip">JEPA/SIGReg</span><span class="chip">Transformers</span><span class="chip">LoRA</span><span class="chip">RAG/GraphRAG</span><span class="chip">One-shot learning</span><span class="chip">Agentic systems</span></dd>
+        <dt>Tools</dt>
+        <dd><span class="chip">JAX</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">MuJoCo MJX</span><span class="chip">ROS 2</span><span class="chip">FAISS</span><span class="chip">Neo4j</span><span class="chip">FastAPI</span><span class="chip">GCP</span><span class="chip">Docker</span></dd>
+        <dt>Certs</dt>
+        <dd><a class="chip" href="https://coursera.org/share/a9ead351f4e5a5d7b79b65dd4807167f" target="_blank" rel="noopener">Deep Learning ↗</a><a class="chip" href="https://coursera.org/share/54f0d71620c3f5a0e4fd661193a65881" target="_blank" rel="noopener">Machine Learning ↗</a><span class="chip">DeepLearning.AI</span></dd>
+      </dl>
+    </div>
+  </section>
 
-  <h3>Undergraduate Researcher, AIMS Lab, DTU <span class="meta">(Advisor: Prof. Dinesh Kumar Vishwakarma, HoD, IT)</span></h3>
-  <ul>
-    <li>Self-supervised representation learning and sample-efficient RL (JEPA-Zero); paper targeting ICML.</li>
-  </ul>
+  <div class="contact" id="contact">
+    <div class="eyebrow rv" style="justify-content:center">Contact</div>
+    <h2 class="rv" style="margin-top:20px">Get in <em>touch</em></h2>
+    <p class="rv">Open to research collaborations on RL, world models, robotics and agentic systems.</p>
+    <div class="rv" style="margin-bottom:32px"><a class="mail" href="mailto:saiyamsuryansh@gmail.com">saiyamsuryansh@gmail.com</a></div>
+    <div class="hero-meta rv">
+      <a class="btn" href="https://github.com/1Suryansh1/" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/suryansh-verma-904335377/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://apex-signal.tech/" target="_blank" rel="noopener">ApexSignal</a>
+    </div>
+  </div>
 
-  <h2>Engineering</h2>
+  <footer>
+    <span>&copy; 2026 Suryansh Verma</span>
+    <span>New Delhi, India</span>
+  </footer>
+</div>
 
-  <h3>ASHES: live wildfire copilot (US) <span class="ref">[<a href="https://github.com/1Suryansh1/ASHES" target="_blank" rel="noopener">link</a>]</span></h3>
-  <ul>
-    <li>Fuses NWS, FIRMS, WFIGS, HRRR and Mireye feeds with the industry-standard ELMFIRE fire model into a cited action card per facility, with arrival time and 24/48/72-hour burn probability.</li>
-    <li>An LLM agent drafts the playbook, but a rule-based policy table (distance, weather, hotspots, arrival time, access, containment) makes every decision.</li>
-  </ul>
-
-  <h3>Warehouse AMR fleet: peer-to-peer coordination for warehouse robots <span class="ref">[<a href="https://drive.google.com/file/d/1m5z64-W5ARgaJKgFwex8MEC2aoPBjpsY/view?usp=sharing" target="_blank" rel="noopener">demo</a>]</span></h3>
-  <ul>
-    <li>Robots share pose and intent, reserve a one-lane corridor before entering and reroute around blocked aisles; closed loop in Gazebo with ROS&nbsp;2.</li>
-    <li>Zero collisions and ~26% faster than stop-and-wait, on Raspberry Pi-class compute.</li>
-  </ul>
-
-  <h3>Multimodal NanoTransformer: offline gesture, PC and drone control <span class="ref">[<a href="https://docs.google.com/document/d/1cbUgOXithAnrejn-Oc_ML5EmRxkcBAWlHmFKxEaNGGw/edit?tab=t.0" target="_blank" rel="noopener">link</a>]</span></h3>
-  <ul>
-    <li>Transformer trained from scratch (no pretrained backbone); learns a new gesture from 3&ndash;4 clips by one-shot embedding matching.</li>
-    <li>98.63% accuracy fully offline under 700 MB RAM; chains 60+ commands across 5 categories through 6+ FastAPI agents.</li>
-  </ul>
-
-  <h3>DTU Campus Navigator: campus routing engine <span class="ref">[<a href="https://github.com/1Suryansh1/DTU-Campus-Navigator" target="_blank" rel="noopener">link</a>]</span></h3>
-  <ul>
-    <li>C++ shortest-path engine on a persistent server answers multi-stop routes in under 2 ms; a REST API feeds a LeafletJS map that animates Dijkstra, BFS and DFS.</li>
-  </ul>
-
-  <h2>Recognition</h2>
-  <ul style="padding-left:1.4em">
-    <li>JEE Main 2025: All-India Rank 3156 of 1.5 million candidates (top 0.2%). Top 10 of 160+ teams in a 36-hour AI hackathon.</li>
-    <li>Y Combinator Startup School selection (~8% acceptance; $20K cloud compute + $5K AI tools).</li>
-    <li>Certificates: <a href="https://coursera.org/share/a9ead351f4e5a5d7b79b65dd4807167f" target="_blank" rel="noopener">Deep Learning</a>, <a href="https://coursera.org/share/54f0d71620c3f5a0e4fd661193a65881" target="_blank" rel="noopener">Machine Learning</a> (DeepLearning.AI).</li>
-  </ul>
-
-  <h2>Skills</h2>
-  <dl class="skills">
-    <dt>Languages</dt><dd>Python, C++, JavaScript, HTML/CSS</dd>
-    <dt>ML</dt><dd>RL (MuZero/EfficientZero, MCTS), world models, JEPA/SIGReg, transformers, LoRA, RAG/GraphRAG, one-shot learning, Agentic systems</dd>
-    <dt>Tools</dt><dd>JAX, PyTorch, TensorFlow, MuJoCo MJX, ROS&nbsp;2, FAISS, Neo4j, FastAPI, GCP, Docker</dd>
-  </dl>
-
-  <footer><span>&copy; 2026 Suryansh Verma</span><span>Last updated December 2026</span></footer>
-</main>
+<script>
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 50 + 'ms'; io.observe(el); });
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), {rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id], #contact').forEach(s => so.observe(s));
+</script>
 </body>
 </html>
