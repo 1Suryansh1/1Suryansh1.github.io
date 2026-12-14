@@ -1,3 +1,3 @@
-# Sample Efficient Labs
+# Suryansh Verma
 
-Coming soon — [sampleefficientlab.me](https://sampleefficientlab.me)
+Personal portfolio: https://1suryansh1.github.io
