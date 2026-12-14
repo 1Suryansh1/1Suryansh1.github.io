@@ -28,7 +28,8 @@
   body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--serif);
        counter-reset:sec;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal}
   main{max-width:44rem;margin:0 auto;padding:4.5rem 1.6rem 3rem}
-  p{margin:0 0 .9em;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  p{margin:0 0 .9em;text-align:left;text-wrap:pretty}
+  li{text-wrap:pretty}
   a{color:var(--link);text-decoration:none}
   a:hover{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
   ::selection{background:#1d3b7822}
@@ -46,7 +47,7 @@
   /* abstract */
   .abstract{margin:0 auto 2.2rem;max-width:36rem;font-size:.95rem}
   .abstract h2{all:unset;display:block;text-align:center;font-weight:700;font-size:.95rem;margin-bottom:.45rem}
-  .abstract p{text-indent:1.5em}
+  .abstract p{text-indent:1.5em;text-align:left}
   .abstract p:first-of-type{text-indent:0}
   .keywords{font-size:.92rem;margin-top:.3rem}
 
@@ -59,7 +60,7 @@
   .lead-in{font-weight:700}
 
   ul{margin:.3rem 0 .9rem;padding-left:1.6em}
-  li{margin:.22rem 0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  li{margin:.22rem 0;text-align:left}
   li::marker{color:var(--ink)}
 
   /* entries (experience / education) */
