@@ -66,6 +66,10 @@
   .bib{display:grid;grid-template-columns:2.2em 1fr;gap:.2rem .4rem;font-size:.97rem}
   .bib p{margin:0}
 
+  dl.skills{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.2rem;margin:.4rem 0 0}
+  dl.skills dt{font-weight:700}
+  dl.skills dd{margin:0}
+
   footer{margin-top:3.4rem;padding-top:.7rem;border-top:.6px solid var(--hair);font-size:.85rem;color:var(--ink-3);
          display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
@@ -77,6 +81,8 @@
     h3::before{min-width:2.3em}
     .note{margin-left:0}
     ul{padding-left:1.4em}
+    dl.skills{grid-template-columns:1fr;gap:.05rem}
+    dl.skills dd{margin-bottom:.6rem}
   }
   @media print{body{font-size:11pt} main{padding:0;max-width:none} a{color:var(--ink)}}
 </style>
@@ -86,7 +92,7 @@
 
   <header class="title">
     <h1>Suryansh Verma</h1>
-    <p class="affil">Computer Science &amp; Engineering<br><i>Delhi Technological University, New Delhi</i></p>
+    <p class="affil">B.Tech, Computer Science &amp; Engineering, 2025&ndash;2029<br><i>Delhi Technological University, New Delhi</i><br>CGPA 9.5/10 (first year)</p>
     <div class="contact">
       <a href="mailto:saiyamsuryansh@gmail.com">saiyamsuryansh@gmail.com</a><a href="https://github.com/1Suryansh1/" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/suryansh-verma-904335377/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -185,6 +191,13 @@
     <li>Y Combinator Startup School selection (~8% acceptance; $20K cloud compute + $5K AI tools).</li>
     <li>Certificates: <a href="https://coursera.org/share/a9ead351f4e5a5d7b79b65dd4807167f" target="_blank" rel="noopener">Deep Learning</a>, <a href="https://coursera.org/share/54f0d71620c3f5a0e4fd661193a65881" target="_blank" rel="noopener">Machine Learning</a> (DeepLearning.AI).</li>
   </ul>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Python, C++, JavaScript, HTML/CSS</dd>
+    <dt>ML</dt><dd>RL (MuZero/EfficientZero, MCTS), world models, JEPA/SIGReg, transformers, LoRA, RAG/GraphRAG, one-shot learning, Agentic systems</dd>
+    <dt>Tools</dt><dd>JAX, PyTorch, TensorFlow, MuJoCo MJX, ROS&nbsp;2, FAISS, Neo4j, FastAPI, GCP, Docker</dd>
+  </dl>
 
   <footer><span>&copy; 2026 Suryansh Verma</span><span>Last updated December 2026</span></footer>
 </main>
